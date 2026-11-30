@@ -1,0 +1,312 @@
+<title>Joseph Style Edit Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@500;600;700&family=Montserrat:wght@500;600&family=Pinyon+Script&family=Great+Vibes&family=Playfair+Display:ital,wght@1,500&display=swap">
+<style>
+/* Layout: editor console — scene list on the left, sticky theme + 9:16 phone preview on the right. Dark by design (video tool). */
+@font-face { font-family: "Coolvetica"; src: url(data:font/otf;base64,{{COOLVETICA}}) format("opentype"); font-display: swap; }
+:root {
+  color-scheme: dark;
+  --bg: #0d0b14; --panel: #16131f; --panel-2: #1d1929; --line: #2c2740; --fg: #ece9f4; --muted: #9a94ad;
+  --accent: #9928df; --accent-2: #c87ee8; --ok: #3fb97a; --warn: #e3a33b;
+  --ui: "Be Vietnam Pro", system-ui, sans-serif;
+  --sans: "Coolvetica", "Inter", sans-serif; --script: "Pinyon Script", cursive;
+  --scale: 1; --grade: .62;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 14px/1.5 var(--ui); margin: 0; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; max-width: 1360px; margin: 0 auto; }
+header.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.bar-in { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-block: 12px; }
+h1 { font-size: 18px; margin: 0; font-weight: 700; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 12.5px; }
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; border: 1px solid var(--line); }
+.pill.draft { color: var(--warn); } .pill.locked { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 50%, transparent); }
+.btn { font: 600 13px var(--ui); color: var(--fg); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: transparent; color: #fff; }
+.btn:focus-visible, .chip:focus-visible, .tile:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 24px; margin-top: 20px; align-items: start; }
+@media (max-width: 980px) { .grid { grid-template-columns: minmax(0, 1fr); } .side { position: static !important; } }
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 72px); display: flex; flex-direction: column; gap: 16px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+.box h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 12px; font-weight: 600; }
+.row { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 10px; }
+.row label { color: var(--muted); font-size: 12.5px; }
+select, input[type=text], textarea { width: 100%; background: var(--panel-2); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font: 13px var(--ui); min-width: 0; }
+textarea { resize: vertical; min-height: 38px; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.swatches { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.sw[aria-pressed=true] { border-color: #fff; }
+input[type=color] { width: 30px; height: 28px; border: none; background: none; padding: 0; }
+.phone { position: relative; width: 100%; max-width: 270px; aspect-ratio: 9/16; margin: 0 auto; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #000 center/cover no-repeat; }
+.phone .band { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 38%, rgba(23, 10, 48, var(--grade)) 78%); }
+.phone .blk { position: absolute; left: 6%; right: 6%; top: 52%; text-align: center; color: #fff; line-height: .92; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
+.blk .s { font-family: var(--sans); font-size: calc(15px * var(--scale)); }
+.blk .m { font-family: var(--sans); font-size: calc(21px * var(--scale)); }
+.blk .b { font-family: var(--sans); font-size: calc(29px * var(--scale)); }
+.blk .a { font-family: var(--script); font-size: calc(34px * var(--scale)); font-weight: 400; }
+.phone .ref { position: absolute; right: 6px; top: 6px; width: 30%; border-radius: 6px; border: 1px solid rgba(255,255,255,.35); }
+.phone .ref-lab { position: absolute; right: 6px; top: calc(6px + 30% * 16 / 9 * 270 / 270); font-size: 9px; color: #fff; background: rgba(0,0,0,.55); padding: 1px 4px; border-radius: 4px; }
+.prev-cap { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
+.scenes { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.scene { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.scene.focus { border-color: color-mix(in srgb, var(--accent) 70%, var(--line)); }
+.scene-top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.num { font: 700 13px var(--ui); color: var(--accent-2); font-variant-numeric: tabular-nums; }
+.sec { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.time { font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: auto; }
+.quote { font-size: 15px; margin: 6px 0 12px; line-height: 1.45; }
+.lab { font-size: 11.5px; color: var(--muted); margin: 10px 0 6px; font-weight: 600; letter-spacing: .02em; }
+.tiles { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.tile { flex: 0 0 88px; background: var(--panel-2); border: 2px solid transparent; border-radius: 10px; padding: 4px; cursor: pointer; text-align: left; color: var(--fg); font: 11px/1.25 var(--ui); position: relative; }
+.tile img { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 6px; display: block; }
+.tile span { display: block; margin-top: 4px; min-height: 2.5em; }
+.tile[aria-checked=true] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, var(--panel-2)); }
+.tag { position: absolute; top: 6px; left: 6px; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 4px; background: rgba(0,0,0,.7); color: #fff; }
+.tag.sug { background: var(--accent); }
+.tag.new { left: auto; right: 6px; background: var(--warn); color: #1a1205; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: 500 12px var(--ui); color: var(--fg); background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; padding: 5px 11px; cursor: pointer; }
+.chip[aria-checked=true] { background: var(--accent); border-color: transparent; color: #fff; }
+.chip .dot { color: var(--warn); }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 560px) { .two { grid-template-columns: minmax(0, 1fr); } .row { grid-template-columns: minmax(0, 1fr); } }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+.note { font-size: 12.5px; color: var(--muted); }
+.toast { position: fixed; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); background: var(--panel-2); border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="bar"><div class="wrap bar-in">
+  <div>
+    <h1 id="ptitle">Kế hoạch dựng · Joseph Style</h1>
+    <div class="sub" id="psub">Chọn khung hình, chuyển cảnh, camera và theme cho từng cảnh. Mọi thay đổi được lưu tự động.</div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span class="pill draft" id="status">● Bản nháp</span>
+    <button class="btn" id="resetBtn" type="button">Về đề xuất</button>
+    <button class="btn primary" id="lockBtn" type="button">Chốt phương án</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="legend">
+    <span><span class="tag sug" style="position:static">ĐỀ XUẤT</span> Claude đề xuất cho cảnh này</span>
+    <span><span class="tag new" style="position:static">CẦN DỰNG</span> Hiệu ứng chưa có trong bộ render, chọn thì Claude dựng thêm</span>
+    <span>Ảnh minh hoạ: khung hình thật từ 9 video Joseph</span>
+  </div>
+  <div class="grid">
+    <section class="scenes" id="scenes" aria-label="Các cảnh"><div class="empty" id="empty">Đang tải các cảnh…</div></section>
+    <aside class="side">
+      <div class="box">
+        <h2>Xem trước</h2>
+        <div class="phone" id="phone" style="background-image:url(data:image/jpeg;base64,{{SPEAKER}})">
+          <div class="band"></div>
+          <img class="ref" id="refImg" alt="Khung tham chiếu Joseph" hidden>
+          <div class="blk" id="blk"></div>
+        </div>
+        <div class="prev-cap" id="prevCap">Khối chữ mẫu theo theme · bấm vào một cảnh để xem cảnh đó</div>
+      </div>
+      <div class="box" id="theme">
+        <h2>Theme</h2>
+        <div class="row"><label>Màu nhấn</label><div class="swatches" id="sw"></div></div>
+        <div class="row"><label for="tSans">Font chữ chính</label><select id="tSans">
+          <option value="Coolvetica">Coolvetica (gốc Joseph)</option><option value="Inter">Inter</option><option value="Be Vietnam Pro">Be Vietnam Pro</option></select></div>
+        <div class="row"><label for="tScript">Font chữ nhấn</label><select id="tScript">
+          <option value="Pinyon Script">Pinyon Script (gần Edwardian)</option><option value="Great Vibes">Great Vibes</option><option value="Playfair Display">Playfair nghiêng (serif)</option></select></div>
+        <div class="row"><label for="tScale">Cỡ chữ khối <b id="vScale"></b></label><input type="range" id="tScale" min="80" max="120" step="1"></div>
+        <div class="row"><label for="tBullet">Cỡ chữ slide <b id="vBullet"></b></label><input type="range" id="tBullet" min="80" max="130" step="1"></div>
+        <div class="row"><label for="tWorld">Nền cảnh full</label><select id="tWorld">
+          <option value="violet">Navy → tím (V9)</option><option value="blue">Xanh tia sáng (V4–V6)</option><option value="mix">Xen kẽ tím / xanh</option></select></div>
+        <div class="row"><label for="tGrade">Độ tối nền người <b id="vGrade"></b></label><input type="range" id="tGrade" min="0" max="90" step="1"></div>
+        <div class="row"><label for="tSfx">Mật độ SFX</label><select id="tSfx">
+          <option value="thua">Thưa (8–12/phút)</option><option value="vua">Vừa (12–18/phút)</option><option value="day">Dày (18–24/phút)</option></select></div>
+        <div class="row"><label for="tMusic">Nhạc dưới giọng <b id="vMusic"></b></label><input type="range" id="tMusic" min="10" max="22" step="1"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const THUMBS = {{THUMBS_JSON}};
+const FRAMES = [
+ ["block","Khối chữ Joseph",0],["single","Chữ đơn từng từ",0],["badge","Badge số + tiêu đề",0],["badge_row","Hàng badge 1-2-3",0],
+ ["chest_card","Thẻ kính trên ngực",0],["demo_panel","Panel demo viền sáng",0],["step_slide","Slide full màn",0],["blue_world","Nền xanh + thẻ UI",0],
+ ["contrast","Bullet đỏ gạch / xanh",0],["comment","Ô comment CTA",0],["split","Chia đôi màn hình",1],["shrink_card","Thu người thành card",1],
+ ["marquee","Logo chạy sau đầu",1],["thumb_wall","Tường thumbnail sau đầu",1],["gauge","Vòng % đếm số",1],["chart","Biểu đồ đường",1],
+ ["toast","Thông báo trượt vào",1],["claude_ui","Khung chat gõ prompt",1],["inset","Video dọc viền neon",1]];
+const TRANS = [["cut","Cắt thẳng",0],["blur","Mờ → nét",0],["push","Đẩy zoom ra trước khi cắt",0],["whip","Whip-pan ngang",1],["split","Split đẩy xuống",1],["shrink","Thu thành card",1],["slideup","Trượt lên + blur",1],["tilt","Vào nghiêng",1]];
+const CAMS = [["none","Đứng yên",0],["push","Push-in 1.1×",0],["settle","Hook 1.3× → 1",0],["micro","Micro zoom ±4%",0]];
+const ACCENTS = [["#9928df","Tím Topview"],["#0e90ca","Xanh cyan"],["#1fd208","Xanh lá"],["#e0102a","Đỏ"]];
+const DEFAULT_THEME = {accent:"#9928df",sans:"Coolvetica",script:"Pinyon Script",scale:95,bullet:100,world:"violet",grade:62,sfx:"vua",music:15};
+const $ = (s, r = document) => r.querySelector(s);
+let db = null, beats = [], theme = {...DEFAULT_THEME}, status = "draft", focusId = null, canWrite = true;
+const timers = {};
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("on"),1600); }
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function applyTheme(){
+  const r = document.documentElement.style;
+  r.setProperty("--accent", theme.accent);
+  r.setProperty("--sans", `"${theme.sans}", "Inter", sans-serif`);
+  r.setProperty("--script", theme.script === "Playfair Display" ? `"Playfair Display", serif` : `"${theme.script}", cursive`);
+  r.setProperty("--scale", theme.scale/100);
+  r.setProperty("--grade", theme.grade/100);
+  $("#vScale").textContent = theme.scale+"%"; $("#vBullet").textContent = theme.bullet+"%";
+  $("#vGrade").textContent = theme.grade+"%"; $("#vMusic").textContent = "−"+theme.music+" dB";
+  for (const [id,k] of [["tSans","sans"],["tScript","script"],["tScale","scale"],["tBullet","bullet"],["tWorld","world"],["tGrade","grade"],["tSfx","sfx"],["tMusic","music"]]) $("#"+id).value = theme[k];
+  document.querySelectorAll(".sw").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.c === theme.accent)));
+  $("#blk").querySelectorAll(".a").forEach(e => e.style.fontStyle = theme.script === "Playfair Display" ? "italic" : "normal");
+  renderPreview();
+}
+
+function blockHTML(text, emph){
+  const words = (text||"").replace(/[.,?!…]/g,"").split(/\s+/).filter(Boolean).slice(0, 9);
+  const em = (emph||"").split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+  if (!words.length) return "";
+  const longest = [...words].sort((a,b)=>b.length-a.length)[0];
+  const lines = [words.slice(0,3), words.slice(3,6), words.slice(6)].filter(l=>l.length);
+  return lines.map(l => "<div>"+l.map(w => {
+    const lw=w.toLowerCase();
+    if (em.some(e => e.split(" ").includes(lw))) return `<span class="a">${esc(w)}</span>`;
+    if (w===longest) return `<span class="b">${esc(w)}</span>`;
+    return `<span class="s">${esc(w)}</span>`;
+  }).join(" ")+"</div>").join("");
+}
+function renderPreview(){
+  const b = beats.find(x => x.id === focusId);
+  const blk = $("#blk"), ref = $("#refImg");
+  if (!b){
+    blk.innerHTML = `<div><span class="s">Một trong những thứ</span></div><div><span class="b">đau đầu</span> <span class="a">Nhất</span></div><div><span class="s">khi làm</span> <span class="m">phim AI</span></div>`;
+    ref.hidden = true; $("#prevCap").textContent = "Khối chữ mẫu theo theme · bấm vào một cảnh để xem cảnh đó";
+  } else {
+    const c = b.choice || {};
+    blk.innerHTML = blockHTML(b.text, c.emphasis);
+    ref.src = "data:image/jpeg;base64," + THUMBS[c.frame]; ref.hidden = !THUMBS[c.frame];
+    const f = FRAMES.find(f=>f[0]===c.frame);
+    $("#prevCap").textContent = `Cảnh ${b.order}: ${f ? f[1] : ""} · góc phải là khung tham chiếu của Joseph`;
+  }
+  blk.querySelectorAll(".a").forEach(e => e.style.fontStyle = theme.script === "Playfair Display" ? "italic" : "normal");
+}
+
+function chipGroup(name, opts, val, sug, beatId){
+  return `<div class="chips" role="radiogroup" aria-label="${name}">` + opts.map(([v,l,isNew]) =>
+    `<button type="button" class="chip" role="radio" aria-checked="${v===val}" data-beat="${beatId}" data-key="${name}" data-v="${v}">${esc(l)}${isNew?' <span class="dot">●</span>':''}${v===sug?' ✦':''}</button>`).join("") + `</div>`;
+}
+function renderScenes(){
+  const host = $("#scenes");
+  if (!beats.length){ host.innerHTML = `<div class="empty">Chưa có cảnh nào. Claude sẽ nạp danh sách cảnh từ kịch bản.</div>`; return; }
+  host.innerHTML = beats.map(b => {
+    const c = b.choice || {}, s = b.suggested || {};
+    const tiles = FRAMES.map(([v,l,isNew]) => `<button type="button" class="tile" role="radio" aria-checked="${v===c.frame}" data-beat="${b.id}" data-key="frame" data-v="${v}" aria-label="${esc(l)}">
+      ${THUMBS[v]?`<img alt="" src="data:image/jpeg;base64,${THUMBS[v]}">`:""}${v===s.frame?'<i class="tag sug">ĐỀ XUẤT</i>':''}${isNew?'<i class="tag new">CẦN DỰNG</i>':''}<span>${esc(l)}</span></button>`).join("");
+    const assetOpts = (window.ASSETS||[]).map(([v,l]) => `<option value="${v}" ${v===c.asset?"selected":""}>${esc(l)}${v===s.asset?" ✦":""}</option>`).join("");
+    return `<article class="scene ${b.id===focusId?"focus":""}" id="sc-${b.id}" data-beat="${b.id}">
+      <div class="scene-top"><span class="num">#${String(b.order).padStart(2,"0")}</span><span class="sec">${esc(b.section)}</span><span class="time">${esc(b.time||"")}</span></div>
+      <p class="quote">${esc(b.text)}</p>
+      <div class="lab">Khung hình</div><div class="tiles" role="radiogroup" aria-label="Khung hình">${tiles}</div>
+      <div class="two">
+        <div><div class="lab">Chuyển cảnh vào</div>${chipGroup("transition", TRANS, c.transition, s.transition, b.id)}</div>
+        <div><div class="lab">Camera</div>${chipGroup("camera", CAMS, c.camera, s.camera, b.id)}</div>
+      </div>
+      <div class="two">
+        <div><div class="lab">Tư liệu minh hoạ</div><select id="as-${b.id}" data-beat="${b.id}" data-key="asset">${assetOpts}</select></div>
+        <div><div class="lab">Từ nhấn (chữ script), cách nhau bằng dấu phẩy</div><input type="text" id="em-${b.id}" data-beat="${b.id}" data-key="emphasis" value="${esc(c.emphasis)}"></div>
+      </div>
+      <div class="lab">Ghi chú cho Claude</div><textarea id="nt-${b.id}" data-beat="${b.id}" data-key="note" rows="1" placeholder="Ví dụ: chỗ này muốn chữ to hơn, hoặc dùng ảnh khác">${esc(c.note)}</textarea>
+    </article>`;
+  }).join("");
+}
+
+function setChoice(id, key, val, rerender=true){
+  const b = beats.find(x => x.id === id); if (!b) return;
+  b.choice = {...(b.choice||{}), [key]: val};
+  focusId = id;
+  if (rerender){
+    const el = document.getElementById("sc-"+id);
+    el.querySelectorAll(`[data-key="${key}"][role=radio]`).forEach(x => x.setAttribute("aria-checked", String(x.dataset.v===val)));
+    document.querySelectorAll(".scene").forEach(s => s.classList.toggle("focus", s.dataset.beat===id));
+  }
+  renderPreview();
+  saveBeat(id);
+}
+function saveBeat(id){
+  if (!db || !canWrite) return;
+  clearTimeout(timers[id]);
+  timers[id] = setTimeout(async () => {
+    const b = beats.find(x => x.id === id);
+    try { await db.doc("beats/"+id).update({choice: b.choice}); toast("Đã lưu cảnh "+b.order); }
+    catch(e){ if (e && e.code==="invalid_argument"){ canWrite=false; toast("Bạn chỉ có quyền xem"); } else toast("Chưa lưu được, thử lại sau"); }
+  }, 500);
+}
+function saveTheme(){
+  applyTheme();
+  if (!db || !canWrite) return;
+  clearTimeout(timers.__theme);
+  timers.__theme = setTimeout(async () => {
+    try { await db.doc("plan/meta").update({theme}); toast("Đã lưu theme"); } catch(e){ toast("Chưa lưu được theme"); }
+  }, 500);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-key][role=radio]");
+  if (t){ setChoice(t.dataset.beat, t.dataset.key, t.dataset.v); return; }
+  const sc = e.target.closest(".scene");
+  if (sc && sc.dataset.beat !== focusId){ focusId = sc.dataset.beat; document.querySelectorAll(".scene").forEach(s => s.classList.toggle("focus", s===sc)); renderPreview(); }
+});
+document.addEventListener("change", e => { const t=e.target; if (t.dataset && t.dataset.beat && t.tagName==="SELECT") setChoice(t.dataset.beat, t.dataset.key, t.value, false); });
+document.addEventListener("input", e => { const t=e.target; if (t.dataset && t.dataset.beat && (t.tagName==="INPUT"||t.tagName==="TEXTAREA")) setChoice(t.dataset.beat, t.dataset.key, t.value, false); });
+
+for (const [id,k,num] of [["tSans","sans"],["tScript","script"],["tScale","scale",1],["tBullet","bullet",1],["tWorld","world"],["tGrade","grade",1],["tSfx","sfx"],["tMusic","music",1]])
+  $("#"+id).addEventListener(id.startsWith("tS")&&!num||id==="tWorld"||id==="tSfx"?"change":"input", e => { theme[k] = num ? +e.target.value : e.target.value; saveTheme(); });
+$("#sw").innerHTML = ACCENTS.map(([c,l]) => `<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-label="${l}" title="${l}"></button>`).join("") + `<input type="color" id="tColor" aria-label="Màu tuỳ chọn" value="#9928df">`;
+$("#sw").addEventListener("click", e => { const b=e.target.closest(".sw"); if (b){ theme.accent=b.dataset.c; saveTheme(); }});
+$("#tColor").addEventListener("change", e => { theme.accent = e.target.value; saveTheme(); });
+
+$("#resetBtn").addEventListener("click", async () => {
+  if (!$("#resetBtn").dataset.armed){ $("#resetBtn").dataset.armed="1"; $("#resetBtn").textContent="Bấm lần nữa để xác nhận"; setTimeout(()=>{ delete $("#resetBtn").dataset.armed; $("#resetBtn").textContent="Về đề xuất"; }, 2500); return; }
+  delete $("#resetBtn").dataset.armed; $("#resetBtn").textContent="Về đề xuất";
+  for (const b of beats){ b.choice = {...b.suggested, emphasis: b.suggested.emphasis||"", note: (b.choice||{}).note||""}; if (db && canWrite) { try { await db.doc("beats/"+b.id).update({choice:b.choice}); } catch(e){} } }
+  renderScenes(); renderPreview(); toast("Đã đưa mọi cảnh về đề xuất");
+});
+$("#lockBtn").addEventListener("click", async () => {
+  const next = status === "locked" ? "draft" : "locked";
+  status = next; renderStatus();
+  if (db && canWrite){ try { await db.doc("plan/meta").update({status: next, lockedAt: next==="locked" ? new Date().toISOString() : null}); toast(next==="locked" ? "Đã chốt. Báo Claude để bắt đầu dựng." : "Đã mở lại để chỉnh"); } catch(e){ toast("Chưa lưu được trạng thái"); } }
+});
+function renderStatus(){
+  const s=$("#status"); s.className = "pill "+status; s.textContent = status==="locked" ? "● Đã chốt" : "● Bản nháp";
+  $("#lockBtn").textContent = status==="locked" ? "Mở lại để chỉnh" : "Chốt phương án";
+}
+
+applyTheme(); renderPreview();
+(async () => {
+  const timeout = setTimeout(() => { if (!beats.length) $("#scenes").innerHTML = `<div class="empty">Chưa kết nối được kho dữ liệu. Tải lại trang sau ít phút.</div>`; }, 10000);
+  db = await window.claude?.use?.("db");
+  if (!db){ clearTimeout(timeout); $("#scenes").innerHTML = `<div class="empty">Trang này cần mở trên claude.ai để lưu lựa chọn.</div>`; return; }
+  const user = await window.claude.use("user");
+  if (user){ const w = await user.can("data.write"); if (w === false) canWrite = false; }
+  db.doc("plan/meta").onSnapshot(s => {
+    if (!s.exists) return;
+    const d = s.data();
+    if (d.title) $("#ptitle").textContent = d.title;
+    if (d.subtitle) $("#psub").textContent = d.subtitle;
+    window.ASSETS = d.assets || [];
+    if (d.theme && !timers.__theme) { theme = {...DEFAULT_THEME, ...d.theme}; applyTheme(); }
+    status = d.status || "draft"; renderStatus();
+    if (beats.length) renderScenes();
+  });
+  db.collection("beats").orderBy("order").onSnapshot(q => {
+    clearTimeout(timeout);
+    const fresh = q.docs.map(d => ({id: d.id, ...d.data()}));
+    for (const f of fresh){ const local = beats.find(b=>b.id===f.id); if (local && timers[f.id]) f.choice = local.choice; }
+    beats = fresh; renderScenes(); renderPreview();
+  }, () => { clearTimeout(timeout); $("#scenes").innerHTML = `<div class="empty">Không tải được danh sách cảnh.</div>`; });
+})();
+</script>

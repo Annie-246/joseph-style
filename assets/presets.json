@@ -1,0 +1,445 @@
+{
+  "_doc": "Joseph Style machine-readable presets. Units: frames @30fps, sizes as fraction of frame W/H. See references/animation-library.md for ids.",
+  "fps": 30,
+  "frame": [
+    720,
+    1280
+  ],
+  "accents": {
+    "cyan": {
+      "core": "#0E90CA",
+      "top": "#2EADE0",
+      "bottom": "#094A84",
+      "glow": "#64D3D9",
+      "hi": "#A2E5F2",
+      "stroke": "#6FB5E2"
+    },
+    "green": {
+      "core": "#1FD208",
+      "top": "#4BE83A",
+      "bottom": "#0E7A04",
+      "glow": "#51AF63",
+      "hi": "#B8F5AE",
+      "stroke": "#E8FFE4"
+    },
+    "violet": {
+      "core": "#9928DF",
+      "top": "#B14DF0",
+      "bottom": "#6A29C3",
+      "glow": "#C87EE8",
+      "hi": "#FFB9FF",
+      "stroke": "#E6D4F5"
+    },
+    "red": {
+      "core": "#E0102A",
+      "top": "#FF5457",
+      "bottom": "#57161C",
+      "glow": "#FF5457",
+      "hi": "#FFC2C4",
+      "stroke": "#FFD6D7"
+    }
+  },
+  "wall_to_accent": {
+    "blue": "cyan",
+    "teal": "cyan",
+    "black": "cyan",
+    "green": "green",
+    "purple": "violet"
+  },
+  "colors": {
+    "text": "#FFFFFF",
+    "text_sub": "#CACFD7",
+    "text_dim": "#E2E0E9",
+    "title_fade_to": "#959499",
+    "glass_navy": [
+      "#021E33",
+      "#062D50",
+      "#093F76",
+      "#0F558B"
+    ],
+    "glass_dark": "#2F2E37",
+    "glass_dark_alpha": 0.85,
+    "blue_plate": {
+      "top": "#5597DA",
+      "mid": "#3F88D6",
+      "bottom": "#2F78C9",
+      "edge": "#1F579F"
+    },
+    "cream_world": {
+      "bg": "#F0EFE8",
+      "ink": "#1A1A1A",
+      "claude": "#D77557"
+    },
+    "step_slide": {
+      "top": "#000B20",
+      "mid": "#10093D",
+      "bottom": "#34085B"
+    },
+    "comment_pill": "#18171C",
+    "send_blue": "#3B79D6",
+    "price_ink": "#1B4690",
+    "alarm": "#FF5457"
+  },
+  "fonts": {
+    "sans": "Inter[opsz,wght].ttf",
+    "sans_black": "Inter-Black.ttf",
+    "script": "PinyonScript-Regular.ttf",
+    "serif_italic": "PlayfairDisplay-Italic[wght].ttf",
+    "_original": {
+      "block_sans": "Coolvetica Rg (identical, verified by glyph overlay)",
+      "script": "Edwardian Script ITC (Pinyon Script = closest free, Vietnamese-safe)"
+    },
+    "block_sans": "Coolvetica Rg.otf",
+    "ui_mont": "Montserrat[wght].ttf",
+    "ui_sans": "Inter[opsz,wght].ttf"
+  },
+  "type_tiers": {
+    "HERO": {
+      "face": "sans",
+      "weight": 700,
+      "cap_w": 0.125
+    },
+    "BIG": {
+      "face": "sans",
+      "weight": 700,
+      "cap_w": 0.07
+    },
+    "MED": {
+      "face": "sans",
+      "weight": 650,
+      "cap_w": 0.052
+    },
+    "TITLE": {
+      "face": "sans",
+      "weight": 600,
+      "cap_w": 0.045
+    },
+    "NUM": {
+      "face": "sans_black",
+      "weight": 900,
+      "cap_w": 0.1
+    },
+    "ACCENT": {
+      "face": "accent",
+      "cap_w": 0.075
+    },
+    "SMALL": {
+      "face": "sans",
+      "weight": 500,
+      "cap_w": 0.036
+    },
+    "SINGLE": {
+      "face": "sans",
+      "weight": 650,
+      "cap_w": 0.05,
+      "y": 0.575
+    },
+    "line_height": 0.9,
+    "block_center": [
+      0.5,
+      0.57
+    ],
+    "block_max_w": 0.7,
+    "block_max_w_fit": 0.88
+  },
+  "anim": {
+    "T1": {
+      "_doc": "measured frame-by-frame (V3 skill/never, V9 2026, V7 scratch, V2 faster): first visible 0..+3 f after the whisper onset, full after 4-6 f; opacity ~35/65/85/95/100 %, slight blur on the first 1-2 frames, no rise",
+      "dur": 5,
+      "lead": 1,
+      "blur": 4,
+      "rise_h": 0.0,
+      "ease": "out_quad"
+    },
+    "T3": {
+      "dur": 0
+    },
+    "T4": {
+      "dur": 4,
+      "ease": "linear"
+    },
+    "T5": {
+      "dur": 12,
+      "feather_w": 0.15,
+      "ease": "out_cubic"
+    },
+    "T6": {
+      "cps": 20
+    },
+    "T7": {
+      "dur": 40,
+      "ease": "inout_cubic"
+    },
+    "G1": {
+      "dur": 9,
+      "blur": 12,
+      "scale0": 0.9,
+      "rise_h": 0.03,
+      "ease": "out_cubic"
+    },
+    "G2": {
+      "dur": 16,
+      "scale0": 0.2,
+      "ease": "out_expo",
+      "sparkle": 2
+    },
+    "G3": {
+      "dur": 10,
+      "blur": 6,
+      "ease": "linear"
+    },
+    "G4": {
+      "sparkle": 3,
+      "dur": 10,
+      "ease": "out_cubic"
+    },
+    "G5": {
+      "dur": 5,
+      "stagger": 5,
+      "scale0": 0.6,
+      "rise_h": 0.02,
+      "ease": "out_cubic"
+    },
+    "G6": {
+      "dur": 24,
+      "ease": "inout_cubic"
+    },
+    "G7": {
+      "v0_w_per_f": 0.093,
+      "decay": 0.9,
+      "drift_w_per_s": 0.05
+    },
+    "G8": {
+      "dur": 8,
+      "ease": "out_cubic"
+    },
+    "G9": {
+      "dur": 30,
+      "ease": "inout_cubic"
+    },
+    "G10": {
+      "dur": 12,
+      "scale_to": 0.62,
+      "ease": "inout_cubic"
+    },
+    "G11": {
+      "dur": 8,
+      "dx_w": 0.3,
+      "stagger_s": 0.3,
+      "ease": "out_cubic"
+    },
+    "C1": {
+      "dur": 30,
+      "scale0": 1.3,
+      "blur0": 14,
+      "blur_dur": 5,
+      "ease": "out_expo"
+    },
+    "C2": {
+      "in_dur": 24,
+      "out_dur": 30,
+      "scale": 1.1,
+      "in_ease": "out_cubic",
+      "out_ease": "inout_cubic"
+    },
+    "C3": {
+      "step": 0.04
+    },
+    "C4": {
+      "dur": 6,
+      "blur0": 18,
+      "ease": "out_cubic"
+    },
+    "C5": {
+      "dur": 4
+    },
+    "C6": {
+      "dur": 7,
+      "scale1": 1.04,
+      "blur1": 12,
+      "dim1": 0.8,
+      "ease": "in_cubic"
+    },
+    "C7": {
+      "dur": 8,
+      "scale0": 1.14,
+      "rot0": -4,
+      "ease": "out_cubic"
+    },
+    "C8": {
+      "dur": 40,
+      "ease": "inout_cubic"
+    },
+    "C9": {
+      "dur": 17,
+      "ease": "inout_cubic"
+    },
+    "C10": {
+      "dur": 24,
+      "ease": "in_cubic"
+    },
+    "C11": {
+      "dur": 24,
+      "scale1": 0.4,
+      "ease": "inout_cubic"
+    }
+  },
+  "components": {
+    "badge": {
+      "size_w": 0.18,
+      "row_size_w": 0.07,
+      "slot": [
+        0.21,
+        0.58
+      ],
+      "row_y": 0.72,
+      "radius_frac": 0.18,
+      "stroke_px": 4,
+      "stroke_gap_px": 4,
+      "glow_px": 14
+    },
+    "glass_card": {
+      "radius_w": 0.025,
+      "stroke_px": 2,
+      "glow_px": 10,
+      "backdrop_blur_px": 12
+    },
+    "panel": {
+      "rect": [
+        0.208,
+        0.508,
+        0.792,
+        0.673
+      ]
+    },
+    "gauge": {
+      "diam_w": 0.42,
+      "stroke_px": 14
+    },
+    "widget_dock": {
+      "center": [
+        0.138,
+        0.869
+      ],
+      "diam_w": 0.114
+    },
+    "sparkle": {
+      "size_w": 0.035
+    }
+  },
+  "zones": {
+    "face": [
+      0.0,
+      0.4
+    ],
+    "caption_band": [
+      0.47,
+      0.68
+    ],
+    "card_band": [
+      0.5,
+      0.85
+    ],
+    "badge_row_y": [
+      0.69,
+      0.75
+    ]
+  },
+  "pacing": {
+    "talking_head": {
+      "events_per_min": [
+        40,
+        60
+      ],
+      "cuts_per_min": [
+        12,
+        17
+      ],
+      "push_pairs_per_min": [
+        4,
+        6
+      ],
+      "max_gap_s": 1.5
+    },
+    "promo": {
+      "events_per_min": [
+        55,
+        85
+      ],
+      "cuts_per_min": [
+        8,
+        13
+      ],
+      "world_share": [
+        0.44,
+        0.75
+      ],
+      "max_gap_s": 1.5
+    }
+  },
+  "audio": {
+    "music_under_voice_db": [
+      -18,
+      -12
+    ],
+    "ducking": false,
+    "target_lufs": -14.5,
+    "sfx_per_min": [
+      8,
+      16
+    ]
+  },
+  "block_tiers": {
+    "_doc": "font px as fraction of W, measured by glyph fitting on 9 references (720 px frames)",
+    "TINY": 0.035,
+    "SMALL": 0.061,
+    "MED": 0.085,
+    "BIG": 0.111,
+    "HERO": 0.165
+  },
+  "block_metrics": {
+    "_doc": "measured: Coolvetica cap=0.66 px; word gap 0-9 px@720; line gap 3-6 px@720; stack pitch 0.8 px",
+    "sans_cap": 0.66,
+    "script_cap": 0.7,
+    "word_gap": 0.2,
+    "line_gap_w": 0.007,
+    "stack_pitch": 0.8,
+    "script_k": 1.5,
+    "drop_k": 2.05,
+    "drop_gap_w": 0.0,
+    "stair_w": 0.13,
+    "vn_extra": 0.06,
+    "drop_base": 0.78,
+    "stack_center_ratio": 1.15,
+    "script_row": 0.95
+  },
+  "slide_v9": {
+    "_doc": "V9 step slide measured on 720x1280 (fractions of W/H)",
+    "badge": [
+      0.225,
+      0.231
+    ],
+    "badge_w": 0.18,
+    "title_x": 0.331,
+    "title_px_w": 0.044,
+    "title_color": "#C5C5D7",
+    "canvas": [
+      0.136,
+      0.304,
+      0.529,
+      0.696
+    ],
+    "canvas_radius_w": 0.022,
+    "bullet_sparkle_x": 0.583,
+    "bullet_sparkle_w": 0.047,
+    "bullet_text_x": 0.621,
+    "bullet_y0": 0.336,
+    "bullet_pitch_h": 0.0484,
+    "bullet_px_w": 0.028,
+    "bullet_wrap_w": 0.3,
+    "bullet_line_h": 0.0195,
+    "footer_y": 0.759,
+    "footer_px_w": 0.031,
+    "footer_color": "#CFC9DA"
+  }
+}

@@ -1,0 +1,6 @@
+numpy
+opencv-python
+Pillow
+faster-whisper
+librosa
+demucs
